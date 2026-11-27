@@ -28,6 +28,7 @@ import { useDataLibraryStore } from '../ui/stores/dataLibrary.js';
 import { localGeoJsonServices } from './localGeojsonServices.js';
 import { initGevVoiceCommands } from '../voice/gevRealtime.js';
 import { isStoriesOpen } from '../voice/realtimeInputPolicy.js';
+import { installForgePin } from '../shrinetech/forgePin.js';
 import { installViews, isEmbeddedInline } from './embed.js';
 import {
   installScopeMask,
@@ -126,6 +127,8 @@ export function createApplicationTools({
     if (window.__gevAnnotations === annotations) delete window.__gevAnnotations;
     annotations.destroy();
   });
+  // ShrineTech (Tekami): the forge status pin, from the Planner beside us (src/shrinetech/forgePin.js).
+  defer(installForgePin(viewer));
   const displayStore = useDisplayStore(applicationPinia());
   // The Display panel's controls answer through the store; returns the
   // disconnect.

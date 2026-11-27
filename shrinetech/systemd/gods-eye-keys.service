@@ -1,0 +1,7 @@
+[Unit]
+Description=Tekami (gods-eye): restart when the vault's map/feed keys change (names + update times only)
+
+[Service]
+Type=oneshot
+ExecStart=%h/apps/gods-eye/shrinetech/keys-watch.sh
+Nice=10
