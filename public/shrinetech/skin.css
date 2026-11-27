@@ -1,0 +1,15 @@
+/* ShrineTech hub skin (branch shrinetech/hub): Tokyo Night accents over the app's own variables. Remove the two lines in index.html
+   to drop the skin; nothing else depends on it. */
+html:root {
+  --accent: #7aa2f7;
+  --accent-dim: rgba(122, 162, 247, 0.15);
+  --accent-glow: rgba(122, 162, 247, 0.4);
+  --scroll-thumb: rgba(122, 162, 247, 0.46);
+  --bg-dark: #1a1b26;
+  --menu-bg: #1f2335;
+  --glass-bg: rgba(26, 27, 38, 0.76);
+  --text-primary: #c0caf5;
+}
+#title-bar .title-accent { color: #bb9af7; }
+#title-bar .st-logo { height: 46px; width: auto; vertical-align: middle; margin-right: 10px; opacity: 0.95; }
+#title-bar .subtitle { color: #7dcfff; }

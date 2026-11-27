@@ -1,0 +1,17 @@
+[Unit]
+Description=God's Eye View / ShrineTech hub (Tekami, working name), 127.0.0.1:8242, proxied by the Planner at /ge/
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/gods-eye
+ExecStart=%h/apps/gods-eye/shrinetech/serve.sh
+Environment=GEV_PORT=8242
+Restart=on-failure
+RestartSec=10
+Nice=10
+CPUQuota=200%
+MemoryMax=4G
+
+[Install]
+WantedBy=default.target
