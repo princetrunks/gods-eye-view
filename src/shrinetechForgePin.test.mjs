@@ -38,3 +38,17 @@ test('forge pin: card, worker, pod lines', () => {
   assert.deepEqual(empty.lines, ['Workers: none', 'RunPod: no pods']);
   assert.equal(pinText({ pin: { label: 'x\u0000y' } }).title, 'x y');
 });
+
+test('forge pin: one pinned world-overlay card at the city, ECEF position', async () => {
+  const { pinEntry, cartesianFromDegrees } = await import('./shrinetech/forgePinCore.mjs');
+  const e = pinEntry(STATUS);
+  assert.equal(e.variant, 'card');
+  assert.equal(e.pinned, true);
+  assert.equal(e.title, 'Phoenix Forge · Springfield');
+  assert.equal(e.details.length, 5);
+  assert.equal(pinEntry({ pin: null }), null);
+  const eq = cartesianFromDegrees(0, 0, 0);
+  assert.ok(Math.abs(eq.x - 6378137) < 1e-6 && Math.abs(eq.y) < 1e-6 && Math.abs(eq.z) < 1e-6);
+  const pole = cartesianFromDegrees(0, 90, 0);
+  assert.ok(Math.abs(pole.z - 6356752.314) < 1);
+});

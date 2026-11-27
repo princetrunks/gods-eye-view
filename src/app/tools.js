@@ -128,7 +128,7 @@ export function createApplicationTools({
     annotations.destroy();
   });
   // ShrineTech (Tekami): the forge status pin, from the Planner beside us (src/shrinetech/forgePin.js).
-  defer(installForgePin(viewer));
+  defer(installForgePin());
   const displayStore = useDisplayStore(applicationPinia());
   // The Display panel's controls answer through the store; returns the
   // disconnect.

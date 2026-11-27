@@ -48,3 +48,30 @@ export function pinText(status, { timeZone = 'America/New_York' } = {}) {
   }
   return { title, lines };
 }
+
+/** WGS84 lat/lon (degrees, height m) → Earth-fixed Cartesian {x, y, z} in metres (what the world-overlay host anchors to). */
+export function cartesianFromDegrees(lon, lat, height = 0) {
+  const a = 6378137.0; const e2 = 6.69437999014e-3;
+  const φ = (lat * Math.PI) / 180; const λ = (lon * Math.PI) / 180;
+  const s = Math.sin(φ); const c = Math.cos(φ);
+  const n = a / Math.sqrt(1 - e2 * s * s);
+  return { x: (n + height) * c * Math.cos(λ), y: (n + height) * c * Math.sin(λ), z: (n * (1 - e2) + height) * s };
+}
+
+/** The status → one world-overlay card entry (or null: no pin). */
+export function pinEntry(status) {
+  const pt = pinPoint(status);
+  if (!pt) return null;
+  const { title, lines } = pinText(status);
+  return {
+    id: 'forge',
+    position: cartesianFromDegrees(pt.lon, pt.lat, 0),
+    variant: 'card',
+    title,
+    details: lines,
+    accent: '#7aa2f7',
+    pinned: true,
+    priority: 10,
+    accessibilityLabel: `${title}. ${lines.join('. ')}`,
+  };
+}
