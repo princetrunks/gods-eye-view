@@ -34,7 +34,7 @@ export function pinText(status, { timeZone = 'America/New_York' } = {}) {
   const title = [txt(pin.label || 'Phoenix Forge'), txt(pin.city, 40)].filter(Boolean).join(' · ');
   const lines = (Array.isArray(status?.cards) ? status.cards : []).slice(0, 4).map(cardLine).filter(Boolean);
   const w = status?.workers || {};
-  const names = (Array.isArray(w.names) ? w.names : []).slice(0, 4).map((n) => txt(n, 28)).filter(Boolean);
+  const names = (Array.isArray(w.names) ? w.names : []).slice(0, 3).map((n) => txt(n, 22)).filter(Boolean);
   const count = num(w.count) ?? names.length;
   lines.push(`Workers: ${count || 'none'}${names.length ? ` (${names.join(', ')}${count > names.length ? ', …' : ''})` : ''}`);
   const pods = status?.pods || {};

@@ -29,7 +29,7 @@ test('forge pin: card, worker, pod lines', () => {
   assert.deepEqual(lines, [
     'Card 0 · 41% · 63 °C · 20/24 GB · charsheet',
     'Card 1 · not answering',
-    'Workers: 6 (a, b, c, d, …)',
+    'Workers: 6 (a, b, c, …)',
     'RunPod: 1 pod · $0.22/h · $0.50 so far',
     'updated 6:50 PM',
   ]);
